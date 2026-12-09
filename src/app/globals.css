@@ -415,7 +415,7 @@ a {
   letter-spacing: .1em;
   text-transform: uppercase;
   white-space: nowrap;
-  transform: translateX(-50%);
+  translate: -50% 0;
   transition: background-color 180ms ease, color 180ms ease;
 }
 

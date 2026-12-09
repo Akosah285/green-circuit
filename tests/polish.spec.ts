@@ -49,6 +49,22 @@ test("Lab action retains its width while loading, ready, and retrying", async ({
   expect((await retry.boundingBox())?.width).toBe(loading?.width);
 });
 
+test("press feedback keeps the portal scroll cue centered", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const cue = page.getByRole("button", { name: "Start somewhere" });
+  await cue.hover();
+  const before = await cue.boundingBox();
+  if (!before) throw new Error("Missing scroll cue");
+  await page.mouse.down();
+  await expect(cue).toHaveCSS("scale", "0.96");
+  const pressed = await cue.boundingBox();
+  if (!pressed) throw new Error("Missing pressed scroll cue");
+  expect(pressed.x + pressed.width / 2).toBeCloseTo(before.x + before.width / 2, 0);
+  expect(pressed.y + pressed.height / 2).toBeCloseTo(before.y + before.height / 2, 0);
+  await page.mouse.up();
+});
+
 test("coursework panels leave the interaction tree when closed and reopen without losing focus", async ({ page }) => {
   await page.goto("/academics");
   const control = page.getByRole("button", { name: /Systems, Control & Hardware/ });
