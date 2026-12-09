@@ -54,10 +54,10 @@ test("journey theme can be switched and remembered", async ({ page }) => {
   await expect(journey).toHaveAttribute("data-theme", "light");
 });
 
-test("portfolio preserves its readable charcoal theme in both system modes", async ({ page }) => {
+test("[prototype] original homepage preserves its readable charcoal theme in both system modes", async ({ page }) => {
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/?variant=current");
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 10, 10)");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(255, 255, 255)");
   }
@@ -71,13 +71,13 @@ test("portfolio uses its loaded display, reading and code fonts", async ({ page 
   await expect(page.locator("header a").first()).toHaveCSS("font-family", /jetbrains[ _]mono/i);
 });
 
-test("home hydrates without animation mismatch under reduced motion", async ({ page }) => {
+test("[prototype] original home hydrates without animation mismatch under reduced motion", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/?variant=current");
   const hero = page.locator("section").filter({ has: page.getByRole("heading", { level: 1 }) });
   await expect(hero).toHaveCSS("transform", "none");
   await page.getByRole("link", { name: "Explore Builds", exact: true }).click();
@@ -85,9 +85,9 @@ test("home hydrates without animation mismatch under reduced motion", async ({ p
   expect(errors).toEqual([]);
 });
 
-test("compact homepage keeps highlight labels separate and footer links touchable", async ({ page }) => {
+test("[prototype] compact homepage keeps highlight labels separate and footer links touchable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+  await page.goto("/?variant=current");
   const heading = page.getByRole("heading", { name: "Selected Highlights" });
   const caption = page.getByText("One build, one school project");
   const headingBounds = await heading.boundingBox();
@@ -102,13 +102,13 @@ test("compact homepage keeps highlight labels separate and footer links touchabl
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("home highlights open separate build and schoolwork destinations", async ({ page }) => {
-  await page.goto("/");
+test("[prototype] home highlights open separate build and schoolwork destinations", async ({ page }) => {
+  await page.goto("/?variant=current");
   await page.getByRole("link", { name: /Green Circuit \(Personal Cloud Platform\)/ }).click();
   await expect(page).toHaveURL(/\/builds#green-circuit$/);
   await expect(page.getByRole("heading", { name: "Builds", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Autonomous Maze Solving Bot" })).toHaveCount(0);
-  await page.goto("/");
+  await page.goto("/?variant=current");
   await page.getByRole("link", { name: /Autonomous Maze Solving Bot/ }).click();
   await expect(page).toHaveURL(/\/schoolwork#autonomous-maze-solving-bot$/);
   await expect(page.getByRole("heading", { name: "Schoolwork", exact: true })).toBeVisible();
@@ -122,7 +122,7 @@ test("legacy work bookmarks still expose both project categories", async ({ page
 });
 
 test("navigation explains private access and fits narrow screens", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto("/builds");
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   if (isMobile) {
     await navigation.getByRole("button", { name: "Menu", exact: true }).click();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Award, BookOpen, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { Award, BookOpen, ChevronDown, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { honors, citations, courseGroups } from "@/data/portfolio";
 
@@ -18,7 +18,7 @@ export default function AcademicsPage() {
         <h1 className="text-3xl font-bold tracking-tight text-white">
           Academics &amp; Honors
         </h1>
-        <p className="mt-3 text-neutral-400 leading-relaxed">
+        <p className="mt-3 text-pretty text-neutral-400 leading-relaxed">
           Scholarships, faculty citations, and coursework spanning engineering
           systems, computer science, applied mathematics, and German studies.
         </p>
@@ -40,12 +40,12 @@ export default function AcademicsPage() {
                   <h2 className="text-base font-semibold text-white">
                     {item.title}
                   </h2>
-                  <span className="text-xs font-mono text-neutral-400">
+                  <span className="text-xs font-mono tabular-nums text-neutral-400">
                     {item.issuer} · {item.year}
                   </span>
                 </div>
                 {item.highlight && (
-                  <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
+                  <p className="mt-2 text-pretty text-sm text-neutral-300 leading-relaxed">
                     {item.highlight}
                   </p>
                 )}
@@ -110,53 +110,57 @@ export default function AcademicsPage() {
                     onClick={() =>
                       setOpenPillar(isOpen ? null : group.pillar)
                     }
-                    className="focus-inset w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-neutral-900/90 transition-colors"
+                    className="focus-inset w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-neutral-900/90 transition-colors duration-150 ease-out"
                   >
                     <div>
                       <span className="text-base font-semibold text-white">
                         {group.pillar}{" "}
-                        <span className="text-xs font-mono font-normal text-neutral-400">
+                        <span className="text-xs font-mono font-normal tabular-nums text-neutral-400">
                           ({group.courses.length})
                         </span>
                       </span>
-                      <p className="mt-1 text-xs text-neutral-400">
+                      <p className="mt-1 text-pretty text-xs text-neutral-400">
                         {group.summary}
                       </p>
                     </div>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-[rotate,color] duration-200 ease-out ${isOpen ? "rotate-180 text-emerald-400" : "text-neutral-500"}`}
+                      aria-hidden="true"
+                    />
                   </button>
 
                     <div
                       id={panelId}
                       role="region"
                       aria-labelledby={buttonId}
-                      hidden={!isOpen}
-                      className="px-5 pb-5 pt-2 border-t border-neutral-800/80 divide-y divide-neutral-800/50"
+                      aria-hidden={!isOpen}
+                      inert={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] ease-out ${isOpen ? "grid-rows-[1fr] opacity-100 duration-200" : "grid-rows-[0fr] opacity-0 duration-150"}`}
                     >
-                      {group.courses.map((course) => (
-                        <div
-                          key={course.code}
-                          className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm"
-                        >
-                          <div className="min-w-0 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-                            <span className="font-mono text-xs text-neutral-400 sm:w-36 sm:shrink-0">
-                              {course.code}
-                            </span>
-                            <span className="text-neutral-200">
-                              {course.name}
-                            </span>
-                          </div>
-                          {course.citation && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                              Faculty Citation
-                            </span>
-                          )}
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="px-5 pb-5 pt-2 border-t border-neutral-800/80 divide-y divide-neutral-800/50">
+                          {group.courses.map((course) => (
+                            <div
+                              key={course.code}
+                              className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm"
+                            >
+                              <div className="min-w-0 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                                <span className="font-mono text-xs text-neutral-400 sm:w-36 sm:shrink-0">
+                                  {course.code}
+                                </span>
+                                <span className="text-neutral-200">
+                                  {course.name}
+                                </span>
+                              </div>
+                              {course.citation && (
+                                <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                  Faculty Citation
+                                </span>
+                              )}
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
                     </div>
                 </div>
               );

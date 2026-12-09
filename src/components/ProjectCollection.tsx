@@ -21,7 +21,7 @@ export function ProjectCollection({
       <Navbar />
       <section className="mt-14">
         <h1 className="text-3xl font-bold tracking-tight text-white">{title}</h1>
-        <p className="mt-3 text-neutral-300 leading-relaxed">{description}</p>
+        <p className="mt-3 text-pretty text-neutral-300 leading-relaxed">{description}</p>
         {legacy && (
           <div className="mt-5 flex flex-wrap gap-6 text-sm text-emerald-300">
             <Link href="/builds" className="min-h-11 inline-flex items-center hover:underline">
@@ -46,9 +46,9 @@ export function ProjectCollection({
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h2 className="text-xl font-semibold text-white">{item.title}</h2>
-                  <span className="text-xs font-mono text-neutral-400">{item.period}</span>
+                  <span className="text-xs font-mono tabular-nums text-neutral-400">{item.period}</span>
                 </div>
-                <p className="mt-3 text-sm text-neutral-300 leading-relaxed">{item.summary}</p>
+                <p className="mt-3 text-pretty text-sm text-neutral-300 leading-relaxed">{item.summary}</p>
                 <ul aria-label="Topics" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-emerald-300">
                   {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
@@ -68,7 +68,7 @@ export function ProjectCollection({
                       ["Approach", item.approach],
                       ["Takeaway", item.takeaway],
                     ].map(([label, text]) => (
-                      <div key={label}>
+                      <div key={label} className="text-pretty">
                         <dt className="font-medium text-white">{label}</dt>
                         <dd className="mt-1 text-neutral-300">{text}</dd>
                       </div>

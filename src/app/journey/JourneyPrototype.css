@@ -29,6 +29,8 @@
   letter-spacing: .06em;
 }
 
+.journeyPrototype-period { font-variant-numeric: tabular-nums; }
+
 .journeyPrototype-intro h1 {
   max-width: 13ch;
   margin-top: 24px;
@@ -43,6 +45,7 @@
   margin-top: 28px;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .journeyPrototype-backLink, .journeyPrototype-contact a {
@@ -116,7 +119,7 @@
 }
 
 .journeyPrototype-toolkitGroup h3 { font-size: 1rem; font-weight: 500; }
-.journeyPrototype-toolkitGroup p { margin-top: 12px; color: var(--muted); line-height: 1.7; }
+.journeyPrototype-toolkitGroup p { margin-top: 12px; color: var(--muted); line-height: 1.7; text-wrap: pretty; }
 
 .journeyPrototype-contact {
   display: flex;
@@ -130,7 +133,7 @@
 }
 
 .journeyPrototype-contact h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; }
-.journeyPrototype-contact p { margin-top: 8px; color: var(--muted); }
+.journeyPrototype-contact p { margin-top: 8px; color: var(--muted); text-wrap: pretty; }
 
 .journeyPrototype-credits {
   margin-top: 48px;

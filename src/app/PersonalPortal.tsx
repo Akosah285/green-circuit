@@ -39,7 +39,7 @@ function PortalSculpture() {
   );
 }
 
-const menuStepMs = 300;
+const menuStepMs = 35;
 const decodeGlyphs = "abcdefghjkmnpqrstuvwxyz:;=<>^_#%+";
 
 function PortalLabel({ label, entranceDelay }: { label: string; entranceDelay?: number }) {
@@ -65,13 +65,13 @@ function PortalLabel({ label, entranceDelay }: { label: string; entranceDelay?: 
         const began = performance.now();
         const draw = () => {
           const elapsed = performance.now() - began;
-          if (elapsed >= 720 || reduced.matches || document.hidden) {
+          if (elapsed >= 420 || reduced.matches || document.hidden) {
             settle();
             return;
           }
           frame.textContent = letters.map((letter, i) => {
-            const age = elapsed - (i / Math.max(1, letters.length - 1)) * 400;
-            return letter === " " || age < 0 || age >= 320
+            const age = elapsed - (i / Math.max(1, letters.length - 1)) * 240;
+            return letter === " " || age < 0 || age >= 180
               ? letter
               : decodeGlyphs[Math.floor(Math.random() * decodeGlyphs.length)];
           }).join("");
@@ -232,7 +232,7 @@ export function PersonalPortal() {
           <button
             ref={menuToggleRef}
             type="button"
-            className="portal-menu-toggle"
+            className="portal-menu-toggle pressable"
             aria-expanded={menuOpen}
             aria-controls="portal-menu"
             onClick={() => setMenuOpen((open) => !open)}
@@ -260,13 +260,13 @@ export function PersonalPortal() {
               >
                 <PortalLabel
                   label={section.menuLabel}
-                  entranceDelay={menuOpen ? 300 + index * menuStepMs : undefined}
+                  entranceDelay={menuOpen ? 60 + index * menuStepMs : undefined}
                 />
               </button>
             ))}
           </nav>
         </div>
-        <a href={profile.email} className="portal-contact-pill">
+        <a href={profile.email} className="portal-contact-pill pressable">
           <span className="portal-contact-name"><PortalLabel label="Contact" /></span>
           <span className="portal-contact-cap" aria-hidden="true">
             <ArrowUpRight className="portal-contact-arrow h-3.5 w-3.5" />
@@ -284,7 +284,7 @@ export function PersonalPortal() {
         </div>
         <button
           type="button"
-          className="portal-scroll-cue"
+          className="portal-scroll-cue pressable"
           onClick={() => scrollToSection(0)}
         >
           Start somewhere

@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { Moon } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { ThemeIcon } from "@/components/ThemeIcon";
 
 type Theme = "light" | "dark";
 
@@ -53,11 +53,11 @@ export function JourneyTheme({ children }: { children: ReactNode }) {
         <Navbar />
         <button
           type="button"
-          className="journeyPrototype-themeToggle"
+          className="journeyPrototype-themeToggle pressable"
           aria-pressed={theme === "dark"}
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
-          <Moon size={16} aria-hidden="true" />
+          <ThemeIcon dark={theme === "dark"} />
           Dark mode
           <span className="journeyPrototype-themeIndicator" aria-hidden="true" />
         </button>

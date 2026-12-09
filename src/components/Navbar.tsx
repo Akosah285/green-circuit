@@ -75,11 +75,11 @@ export function Navbar() {
           aria-expanded={isOpen}
           aria-controls="secondary-navigation"
           onClick={() => setOpenPath(isOpen ? null : pathname)}
-          className="lg:hidden min-h-11 inline-flex items-center gap-2 text-neutral-300 hover:text-white"
+          className="pressable lg:hidden min-h-11 inline-flex items-center gap-2 text-neutral-300 hover:text-white"
         >
           Menu
           <ChevronDown
-            className={`w-4 h-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+            className={`w-4 h-4 transition-transform duration-150 ease-out ${isOpen ? "rotate-180" : ""}`}
             aria-hidden="true"
           />
         </button>

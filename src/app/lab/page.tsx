@@ -50,9 +50,9 @@ export default function LabPage() {
     <main className="min-h-screen max-w-3xl mx-auto px-6 py-20">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm font-mono text-neutral-400 hover:text-white transition-colors mb-10"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-mono text-neutral-400 hover:text-white transition-colors mb-10"
       >
-        <ArrowLeft className="w-4 h-4" />
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         Back to Home
       </Link>
 
@@ -66,14 +66,15 @@ export default function LabPage() {
             type="button"
             onClick={refreshStatus}
             disabled={loading}
-            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition-colors disabled:opacity-50"
+            aria-busy={loading}
+            className="pressable inline-flex min-h-11 min-w-32 justify-center items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             {loading ? "Loading..." : error ? "Retry" : "Ping API"}
           </button>
         </div>
 
-        <p className="mb-5 text-sm text-neutral-400">
+        <p className="mb-5 text-pretty text-sm text-neutral-400">
           Private Lab. GitHub sign-in is required on the deployed site.
         </p>
         {loading && (
@@ -84,7 +85,7 @@ export default function LabPage() {
         {error && (
           <div role="alert" className="mb-5 rounded-xl border border-neutral-700 p-4">
             <h2 className="font-semibold text-white">{error.title}</h2>
-            <p className="mt-2 text-sm text-neutral-300 leading-relaxed">{error.message}</p>
+            <p className="mt-2 text-pretty text-sm text-neutral-300 leading-relaxed">{error.message}</p>
             {error.title === "Access denied" && (
               <a
                 href="/.auth/login/github?post_login_redirect_uri=/lab"

@@ -80,7 +80,7 @@ a {
   --tab-fill: #43594d;
   --tab-hot: #253f32;
   --tab-ink: #f4f7f2;
-  --tab-height: 38px;
+  --tab-height: 44px;
   --tab-radius: 11px;
   --unfold: cubic-bezier(.16, 1, .3, 1);
   position: fixed;
@@ -232,7 +232,7 @@ a {
   opacity: 0;
   transform: translateY(-6px) scaleY(.78);
   transform-origin: top left;
-  transition: transform 200ms ease-in var(--retire), opacity 160ms ease var(--retire), background-color 140ms ease;
+  transition: transform 150ms ease-in var(--retire), opacity 150ms ease var(--retire), background-color 140ms ease;
 }
 
 .portal-nav-link .portal-label {
@@ -256,12 +256,12 @@ a {
 .portal-primary-nav[data-expanded="true"] .portal-nav-link::before {
   opacity: 1;
   transform: none;
-  transition: transform 430ms var(--unfold) var(--arrive), opacity 180ms ease var(--arrive), background-color 140ms ease;
+  transition: transform 200ms var(--unfold) var(--arrive), opacity 150ms ease var(--arrive), background-color 140ms ease;
 }
 
 .portal-primary-nav[data-expanded="true"] .portal-nav-link .portal-label {
   opacity: 1;
-  transition: opacity 150ms ease calc(var(--arrive) + 285ms);
+  transition: opacity 150ms ease calc(var(--arrive) + 40ms);
 }
 
 .portal-primary-nav[data-expanded="true"] .portal-nav-link:focus-visible::before,
@@ -392,6 +392,7 @@ a {
   color: rgb(16 32 25 / 78%);
   font-size: clamp(.98rem, 1.35vw, 1.1rem);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .portal-scroll-cue {
@@ -478,6 +479,7 @@ a {
   max-width: 56ch;
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .portal-story-actions {
@@ -510,6 +512,7 @@ a {
   color: #43594d;
   font-size: .9rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .portal-tags {
@@ -557,6 +560,7 @@ a {
 .portal-learning-group li {
   font-size: 1rem;
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .portal-book-title,
@@ -727,12 +731,6 @@ a {
   }
 }
 
-@media (max-width: 859px), (pointer: coarse) {
-  .portal-header {
-    --tab-height: 44px;
-  }
-}
-
 @media (max-width: 640px) {
   .portal-header {
     top: 12px;
@@ -824,5 +822,48 @@ a {
 
   .portal-page :is(a, button):is(:hover, :focus-visible) svg {
     transform: none;
+  }
+}
+
+.theme-icon {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.theme-icon > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  scale: .25;
+  filter: blur(4px);
+  transition: opacity 300ms cubic-bezier(.2, 0, 0, 1), scale 300ms cubic-bezier(.2, 0, 0, 1), filter 300ms cubic-bezier(.2, 0, 0, 1);
+}
+
+.theme-icon > svg[data-active="true"] {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pressable {
+    transition-property: background-color, border-color, color, scale;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  .pressable:active:not(:disabled) {
+    scale: .96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon > svg {
+    transition: none;
   }
 }
