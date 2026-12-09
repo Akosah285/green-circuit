@@ -23,7 +23,7 @@ test("portal controls have comfortable hit areas and the menu becomes readable p
   await expect(menu.getByRole("button")).toHaveCount(0);
 });
 
-test("Lab action retains its width while loading, ready, and retrying", async ({ page }) => {
+test("Lab action stays the same width and confirms only manual refreshes", async ({ page }) => {
   let release = () => {};
   const pending = new Promise<void>(resolve => { release = resolve; });
   await page.route("**/api/status", async route => {
@@ -41,6 +41,13 @@ test("Lab action retains its width while loading, ready, and retrying", async ({
   await expect(ready).toBeEnabled();
   const readyBounds = await ready.boundingBox();
   expect(readyBounds?.width).toBe(loading?.width);
+  const check = ready.locator("svg.lucide-check");
+  await expect(check).toHaveCSS("opacity", "0");
+  await ready.click();
+  await expect(page.getByRole("status")).toHaveText("Status refreshed.");
+  await expect(check).toHaveCSS("opacity", "1");
+  await expect(ready).toBeEnabled();
+  await expect(check).toHaveCSS("opacity", "0");
   await page.unroute("**/api/status");
   await page.route("**/api/status", route => route.fulfill({ status: 503, json: { error: "Unavailable" } }));
   await ready.click();
@@ -78,4 +85,40 @@ test("coursework panels leave the interaction tree when closed and reopen withou
   await expect(panel).not.toHaveAttribute("inert");
   await expect(panel).toBeVisible();
   await expect(control).toBeFocused();
+});
+
+test("the closed portal menu tracks both scrolling and section jumps", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  await expect(menu).toHaveAccessibleDescription("Current section: Introduction");
+  const nodes = menu.locator(".portal-wayfinder > span");
+  await expect(nodes).toHaveCount(4);
+  const writing = page.getByRole("region", { name: "Notes from the work, still taking shape." });
+  await writing.evaluate(el => el.scrollIntoView({ block: "start" }));
+  await expect(menu).toHaveAccessibleDescription("Current section: Writing");
+  await expect(nodes.nth(2)).toHaveAttribute("data-current", "true");
+  await menu.click();
+  await page.getByRole("button", { name: "Learning", exact: true }).click();
+  await expect(menu).toHaveAccessibleDescription("Current section: Learning");
+  await expect(nodes.nth(1)).toHaveAttribute("data-current", "true");
+  await expect(menu).toBeFocused();
+});
+
+test("project notes reverse from the keyboard without moving focus", async ({ page }) => {
+  await page.goto("/schoolwork#autonomous-maze-solving-bot");
+  const notes = page.locator("#autonomous-maze-solving-bot details");
+  const toggle = notes.locator("summary");
+  const arrow = toggle.locator("svg");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(notes).toHaveAttribute("open");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Enter");
+  await expect(notes.getByText("Takeaway", { exact: true })).toBeVisible();
+  await expect(arrow).toHaveCSS("rotate", "90deg");
+  await page.keyboard.press("Space");
+  await expect(notes.getByText("Takeaway", { exact: true })).toBeHidden();
+  await expect(arrow).not.toHaveCSS("rotate", "90deg");
+  await expect(toggle).toBeFocused();
 });

@@ -25,6 +25,15 @@ test("Spaced Trainer is featured on the homepage and links to its build and sour
     "href",
     "https://github.com/Akosah285/spaced-learner",
   );
+  await expect(entry.locator(".project-arrival")).toBeVisible();
+  await page.evaluate(() => { location.hash = "green%2Dcircuit"; });
+  await expect(page.locator("#green-circuit .project-arrival")).toBeVisible();
+  await expect(entry.locator(".project-arrival")).toBeHidden();
+  await page.goBack();
+  await expect(entry.locator(".project-arrival")).toBeVisible();
+  await page.evaluate(() => { location.hash = "%not-a-project"; });
+  await expect(page.locator(".project-arrival:visible")).toHaveCount(0);
+  await expect(entry.getByRole("heading")).toBeVisible();
 });
 
 test("journey theme can be switched and remembered", async ({ page }) => {
@@ -170,9 +179,14 @@ test("Lab reports failures, retries, and retains explicitly stale data", async (
   available = true;
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.locator("pre")).toContainText("Test system");
+  await expect(page.getByRole("status")).toHaveText("Status refreshed.");
+  const ping = page.getByRole("button", { name: "Ping API" });
+  await expect(ping.locator("svg.lucide-check")).toHaveCSS("opacity", "1");
   available = false;
-  await page.getByRole("button", { name: "Ping API" }).click();
+  await ping.click();
   await expect(page.locator("main [role='alert']")).toContainText("Status unavailable");
+  await expect(page.getByRole("button", { name: "Retry" }).locator("svg.lucide-check")).toHaveCSS("opacity", "0");
+  await expect(page.getByText("Status refreshed.", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Last successful response")).toBeVisible();
   await expect(page.locator("pre")).toContainText("Test system");
 });

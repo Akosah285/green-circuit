@@ -1,0 +1,77 @@
+.project-arrival {
+  display: none;
+  position: absolute;
+  inset-inline-start: -.875rem;
+  bottom: 50%;
+  width: 6px;
+  height: 1.5rem;
+  color: var(--color-emerald-400);
+  pointer-events: none;
+}
+
+.project-entry:target .project-arrival:not([data-arrived]),
+.project-arrival[data-arrived="true"] {
+  display: block;
+}
+
+.project-arrival::before,
+.project-arrival::after {
+  position: absolute;
+  background: currentColor;
+  content: "";
+}
+
+.project-arrival::before {
+  inset: 0 2px;
+  opacity: .7;
+  transform-origin: top;
+}
+
+.project-arrival::after {
+  inset: auto 0 -3px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.project-notes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-notes[open] > summary svg {
+  rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-arrival::before {
+    animation: project-trace 210ms ease-out backwards;
+  }
+
+  .project-arrival::after {
+    animation: project-node-in 120ms ease-out 180ms backwards;
+  }
+
+  .project-notes > summary svg {
+    transition: rotate 160ms ease-out;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .project-notes::details-content {
+      opacity: 0;
+      transition: opacity 140ms ease-out, content-visibility 140ms allow-discrete;
+    }
+
+    .project-notes[open]::details-content {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes project-trace {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes project-node-in {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}

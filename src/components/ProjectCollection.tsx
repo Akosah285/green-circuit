@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { ProjectArrival } from "@/components/ProjectArrival";
 import { projectHref, type ProjectItem } from "@/data/portfolio";
+import "./ProjectCollection.css";
 
 interface ProjectCollectionProps {
   title: string;
@@ -42,10 +44,13 @@ export function ProjectCollection({
               <article
                 key={item.slug}
                 id={item.slug}
-                className="py-9 scroll-mt-8"
+                className="project-entry py-9 scroll-mt-8"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="text-xl font-semibold text-white">{item.title}</h2>
+                  <h2 className="relative text-xl font-semibold text-white">
+                    <ProjectArrival slug={item.slug} />
+                    {item.title}
+                  </h2>
                   <span className="text-xs font-mono tabular-nums text-neutral-400">{item.period}</span>
                 </div>
                 <p className="mt-3 text-pretty text-sm text-neutral-300 leading-relaxed">{item.summary}</p>
@@ -58,8 +63,9 @@ export function ProjectCollection({
                     Images and diagrams will be added as the portfolio takes shape.
                   </p>
                 </div>
-                <details className="mt-5">
-                  <summary className="min-h-11 cursor-pointer content-center text-sm text-emerald-300 hover:text-emerald-200">
+                <details className="project-notes mt-5">
+                  <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-emerald-300 hover:text-emerald-200">
+                    <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
                     Project notes
                   </summary>
                   <dl className="mt-3 space-y-5 text-sm leading-relaxed">

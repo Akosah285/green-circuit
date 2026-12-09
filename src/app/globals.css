@@ -145,9 +145,42 @@ a {
 }
 
 .portal-menu-toggle {
-  min-width: 68px;
+  min-width: 96px;
   padding: 0 12px;
+  gap: 7px;
   pointer-events: auto;
+}
+
+.portal-menu-toggle .portal-label {
+  min-inline-size: 5ch;
+  text-align: center;
+}
+
+.portal-wayfinder {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.portal-wayfinder > span {
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .65;
+}
+
+.portal-wayfinder > [data-current] {
+  background: currentColor;
+  color: #b7f4cb;
+  opacity: 1;
+  scale: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-wayfinder > span {
+    transition: opacity 150ms ease-out, scale 150ms ease-out, background-color 150ms ease-out;
+  }
 }
 
 .portal-label {
@@ -745,6 +778,8 @@ a {
 
   .portal-menu-toggle {
     min-width: 61px;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .portal-contact-name {

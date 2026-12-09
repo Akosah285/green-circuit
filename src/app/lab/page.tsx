@@ -2,20 +2,28 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Activity, RefreshCw } from "lucide-react";
+import { ArrowLeft, Activity, Check, RefreshCw } from "lucide-react";
 import { requestStatus, StatusAccessError, type SystemStatus } from "@/lib/status";
 
 export default function LabPage() {
   const [data, setData] = useState<SystemStatus | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshed, setRefreshed] = useState(false);
   const [error, setError] = useState<{ title: string; message: string } | null>(null);
   const controller = useRef<AbortController | null>(null);
 
-  const loadStatus = useCallback((signal: AbortSignal) =>
+  useEffect(() => {
+    if (!refreshed) return;
+    const timer = window.setTimeout(() => setRefreshed(false), 1200);
+    return () => window.clearTimeout(timer);
+  }, [refreshed]);
+
+  const loadStatus = useCallback((signal: AbortSignal, source: "initial" | "refresh") =>
     requestStatus(signal).then((response) => {
       if (!signal.aborted) {
         setData(response);
         setError(null);
+        setRefreshed(source === "refresh");
       }
     }).catch((cause: unknown) => {
       if (signal.aborted) return;
@@ -31,7 +39,7 @@ export default function LabPage() {
   useEffect(() => {
     const request = new AbortController();
     controller.current = request;
-    void loadStatus(request.signal);
+    void loadStatus(request.signal, "initial");
     return () => request.abort();
   }, [loadStatus]);
 
@@ -40,8 +48,9 @@ export default function LabPage() {
     const request = new AbortController();
     controller.current = request;
     setLoading(true);
+    setRefreshed(false);
     setError(null);
-    void loadStatus(request.signal);
+    void loadStatus(request.signal, "refresh");
   };
 
   useEffect(() => () => controller.current?.abort(), []);
@@ -69,7 +78,10 @@ export default function LabPage() {
             aria-busy={loading}
             className="pressable inline-flex min-h-11 min-w-32 justify-center items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition-colors disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+            <span aria-hidden="true" className="relative size-3.5 shrink-0">
+              <RefreshCw className={`absolute inset-0 size-full motion-safe:transition-opacity ${loading ? "motion-safe:animate-spin" : ""} ${refreshed ? "opacity-0" : "opacity-100"}`} />
+              <Check className={`absolute inset-0 size-full text-emerald-400 motion-safe:transition-[opacity,scale] ${refreshed ? "scale-100 opacity-100" : "scale-75 opacity-0"}`} />
+            </span>
             {loading ? "Loading..." : error ? "Retry" : "Ping API"}
           </button>
         </div>
@@ -77,11 +89,11 @@ export default function LabPage() {
         <p className="mb-5 text-pretty text-sm text-neutral-400">
           Private Lab. GitHub sign-in is required on the deployed site.
         </p>
-        {loading && (
-          <p role="status" className="mb-4 text-sm text-neutral-300">
-            {data ? "Refreshing system status..." : "Querying /api/status..."}
-          </p>
-        )}
+        <p role="status" className={loading ? "mb-4 text-sm text-neutral-300" : "sr-only"}>
+          {loading
+            ? (data ? "Refreshing system status..." : "Querying /api/status...")
+            : refreshed ? "Status refreshed." : ""}
+        </p>
         {error && (
           <div role="alert" className="mb-5 rounded-xl border border-neutral-700 p-4">
             <h2 className="font-semibold text-white">{error.title}</h2>

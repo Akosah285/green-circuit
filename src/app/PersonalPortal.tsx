@@ -235,10 +235,19 @@ export function PersonalPortal() {
             className="portal-menu-toggle pressable"
             aria-expanded={menuOpen}
             aria-controls="portal-menu"
+            aria-describedby="portal-position"
             onClick={() => setMenuOpen((open) => !open)}
           >
             <PortalLabel label={menuOpen ? "Close" : "Menu"} />
+            <span className="portal-wayfinder" aria-hidden="true">
+              {portalSections.map((section, index) => (
+                <span key={section.id} data-current={selectedIndex === index || undefined} />
+              ))}
+            </span>
           </button>
+          <span id="portal-position" hidden>
+            Current section: {selectedIndex === null ? "Introduction" : portalSections[selectedIndex].menuLabel}
+          </span>
           <nav
             id="portal-menu"
             className="portal-nav-links"
