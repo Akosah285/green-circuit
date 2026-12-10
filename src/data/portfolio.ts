@@ -106,7 +106,17 @@ export const portalSections = [
     eyebrow: "What I am writing about",
     title: "Notes from the work, still taking shape.",
     description:
-      "Two pieces are in draft as I explore ideas around agents and language models.",
+      "Published on Substack, with more ideas around agents and language models in draft.",
+    posts: [
+      {
+        title: "The Yes-Man - LLM Sycophancy",
+        href: "https://kwasiakosa.substack.com/p/the-yes-man-llm-sycophancy",
+      },
+      {
+        title: "Confidently Wrong - LLM Hallucination",
+        href: "https://kwasiakosa.substack.com/p/confidently-wrong-learning-to-talk",
+      },
+    ],
     tags: ["Draft: The Bouncer Problem — Agent Gateways", "Draft: The Forgetting Machine — LLM Blindspot"],
   },
   {

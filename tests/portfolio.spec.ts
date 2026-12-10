@@ -8,6 +8,26 @@ const status = {
   timestamp: "2026-11-21T03:00:00.000Z",
 };
 
+test("writing links to published Substack posts while keeping draft topics", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const writing = page.getByRole("region", { name: "Notes from the work, still taking shape." });
+  await writing.scrollIntoViewIfNeeded();
+  for (const [name, href] of [
+    ["The Yes-Man - LLM Sycophancy", "https://kwasiakosa.substack.com/p/the-yes-man-llm-sycophancy"],
+    ["Confidently Wrong - LLM Hallucination", "https://kwasiakosa.substack.com/p/confidently-wrong-learning-to-talk"],
+  ]) {
+    const link = writing.getByRole("link", { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", href);
+    await link.focus();
+    await expect(link).toBeFocused();
+  }
+  await expect(writing.getByText("Draft: The Bouncer Problem — Agent Gateways", { exact: true })).toBeVisible();
+  await expect(writing.getByText("Draft: The Forgetting Machine — LLM Blindspot", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("Spaced Trainer is featured on the homepage and links to its build and source", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

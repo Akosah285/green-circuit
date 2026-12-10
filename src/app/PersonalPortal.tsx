@@ -339,6 +339,18 @@ export function PersonalPortal() {
               ) : (
                 <>
                   <p>{section.description}</p>
+                  {section.id === "writing" && (
+                    <ul className="grid justify-items-start gap-2" aria-label="Published on Substack">
+                      {section.posts.map((post) => (
+                        <li key={post.href}>
+                          <a href={post.href} className="portal-section-link">
+                            {post.title}
+                            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="portal-story-actions">
                     <div className="portal-tags" aria-label="Topics">
                       {section.tags.map((tag) => (
