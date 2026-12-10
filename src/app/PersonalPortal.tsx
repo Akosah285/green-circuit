@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { portalSections, profile, projectHref, spacedTrainerProject } from "@/data/portfolio";
+import { ChevronDown } from "lucide-react";
+import { portalSections, profile, projectHref } from "@/data/portfolio";
 
 function PortalSculpture() {
   return (
@@ -276,10 +276,7 @@ export function PersonalPortal() {
           </nav>
         </div>
         <a href={profile.email} className="portal-contact-pill pressable">
-          <span className="portal-contact-name"><PortalLabel label="Contact" /></span>
-          <span className="portal-contact-cap" aria-hidden="true">
-            <ArrowUpRight className="portal-contact-arrow h-3.5 w-3.5" />
-          </span>
+          <PortalLabel label="Contact" />
         </a>
       </header>
 
@@ -314,7 +311,25 @@ export function PersonalPortal() {
               <PortalTitleWords text={section.title} />
             </h2>
             <div className="portal-story-bottom">
-              {section.id === "learning" ? (
+              {section.id === "building" ? (
+                <>
+                  <ul className="portal-project-list" aria-label="Current projects">
+                    {section.projects.map((project) => (
+                      <li key={project.slug}>
+                        <h3>
+                          <Link href={projectHref(project)} className="text-link">
+                            {project.title}
+                          </Link>
+                        </h3>
+                        <p>{project.summary}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={section.href} className="text-link justify-self-start">
+                    {section.action}
+                  </Link>
+                </>
+              ) : section.id === "learning" ? (
                 <div className="portal-learning-grid">
                   {section.reading.map((group) => (
                     <div className="portal-learning-group" key={group.label}>
@@ -343,9 +358,8 @@ export function PersonalPortal() {
                     <ul className="grid justify-items-start gap-2" aria-label="Published on Substack">
                       {section.posts.map((post) => (
                         <li key={post.href}>
-                          <a href={post.href} className="portal-section-link">
+                          <a href={post.href} className="text-link">
                             {post.title}
-                            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                           </a>
                         </li>
                       ))}
@@ -358,24 +372,11 @@ export function PersonalPortal() {
                       ))}
                     </div>
                     {"href" in section && section.href && (
-                      <Link href={section.href} className="portal-section-link">
+                      <Link href={section.href} className="text-link">
                         {section.action}
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     )}
                   </div>
-                  {section.id === "building" && (
-                    <div className="portal-featured-project">
-                      <p>Also building</p>
-                      <div>
-                        <Link href={projectHref(spacedTrainerProject)} className="portal-section-link">
-                          {spacedTrainerProject.title}
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                        <p>{spacedTrainerProject.summary}</p>
-                      </div>
-                    </div>
-                  )}
                 </>
               )}
             </div>

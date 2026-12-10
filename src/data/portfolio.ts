@@ -62,18 +62,47 @@ export const profile = {
   email: "mailto:hello@akwasi.dev",
 };
 
+const currentBuilds: ProjectItem[] = [
+  {
+    slug: "engineering-portfolio",
+    title: "Interactive Engineering Portfolio",
+    category: "Work & Builds",
+    period: "Ongoing",
+    summary: "Interactive demos, worked problems, and reflections from my engineering courses at Dartmouth.",
+    context: "The problems started out in handwritten course notes. The site brings them together by course.",
+    approach: "Astro pages pair typeset equations with React demos so readers can try the models alongside the writeups.",
+    takeaway: "Separating the calculations from the visualizations lets me test the same models that run in the browser.",
+    tags: ["Engineering", "Interactive demos", "Coursework"],
+    link: "https://github.com/Akosah285/engineering-portfolio",
+  },
+  {
+    slug: "spaced-trainer",
+    title: "Spaced Trainer",
+    category: "Work & Builds",
+    period: "2026",
+    summary:
+      "A keyboard-driven flashcard app for practicing with spaced repetition, built in Rust and stored locally with SQLite.",
+    context:
+      "A local study tool for creating decks and reviewing cards without an account or database server.",
+    approach:
+      "Built a terminal interface with Ratatui and Crossterm, using an SM-2 scheduler and SQLite to store cards and review history.",
+    takeaway:
+      "Combining a keyboard-driven workflow with local storage keeps practice accessible without a hosted service.",
+    tags: ["Rust", "Ratatui", "SQLite", "Spaced Repetition"],
+    link: "https://github.com/Akosah285/spaced-learner",
+  },
+];
+
 export const portalSections = [
   {
     id: "building",
     number: "01",
     menuLabel: "Building",
     eyebrow: "What I am building",
-    title: "An interactive engineering portfolio.",
-    description:
-      "A portfolio of engineering coursework, with interactive demos and reflections.",
-    tags: ["Engineering", "Interactive demos", "Coursework"],
-    href: "https://github.com/Akosah285/engineering-portfolio",
-    action: "View the project on GitHub",
+    title: "Project catalogue.",
+    projects: currentBuilds,
+    href: "/builds",
+    action: "Browse all builds",
   },
   {
     id: "learning",
@@ -133,23 +162,6 @@ export const portalSections = [
   },
 ] as const;
 
-export const spacedTrainerProject: ProjectItem = {
-  slug: "spaced-trainer",
-  title: "Spaced Trainer",
-  category: "Work & Builds",
-  period: "2026",
-  summary:
-    "A keyboard-driven flashcard app for practicing with spaced repetition, built in Rust and stored locally with SQLite.",
-  context:
-    "A local study tool for creating decks and reviewing cards without an account or database server.",
-  approach:
-    "Built a terminal interface with Ratatui and Crossterm, using an SM-2 scheduler and SQLite to store cards and review history.",
-  takeaway:
-    "Combining a keyboard-driven workflow with local storage keeps practice accessible without a hosted service.",
-  tags: ["Rust", "Ratatui", "SQLite", "Spaced Repetition"],
-  link: "https://github.com/Akosah285/spaced-learner",
-};
-
 export const projects: ProjectItem[] = [
   {
     slug: "green-circuit",
@@ -167,7 +179,7 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Azure", "CI/CD"],
     link: "https://github.com/Akosah285/green-circuit",
   },
-  spacedTrainerProject,
+  ...currentBuilds,
   {
     slug: "microsoft-engineering-craft",
     title: "Production Software Engineering at Microsoft",

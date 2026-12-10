@@ -29,6 +29,27 @@ a {
   text-underline-offset: 3px;
 }
 
+.text-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.text-link:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link {
+    transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+  }
+}
+
 :focus-visible {
   outline: 2px solid #6ee7b7;
   outline-offset: 4px;
@@ -125,8 +146,7 @@ a {
 
 .portal-wordmark,
 .portal-menu-toggle,
-.portal-contact-name,
-.portal-contact-cap {
+.portal-contact-pill {
   background: var(--tab-fill);
   transition: background-color 140ms ease;
 }
@@ -200,28 +220,8 @@ a {
 }
 
 .portal-contact-pill {
-  align-items: stretch;
-  pointer-events: auto;
-}
-
-.portal-contact-name,
-.portal-contact-cap {
-  display: grid;
-  place-items: center;
-  border-radius: var(--tab-radius);
-}
-
-.portal-contact-name {
   padding: 0 16px;
-}
-
-.portal-contact-cap {
-  width: var(--tab-height);
-  overflow: hidden;
-}
-
-.portal-contact-arrow {
-  transition: transform 220ms var(--unfold);
+  pointer-events: auto;
 }
 
 .portal-header :is(a, button):focus-visible {
@@ -303,6 +303,7 @@ a {
 }
 
 .portal-menu-toggle[aria-expanded="true"],
+.portal-contact-pill:focus-visible,
 .portal-nav-link[aria-current="location"]::before,
 .portal-nav-link:focus-visible::before {
   background: var(--tab-hot);
@@ -321,7 +322,7 @@ a {
   .portal-wordmark:hover,
   .portal-menu-toggle:hover,
   .portal-nav-link:hover::before,
-  .portal-contact-pill:hover > span {
+  .portal-contact-pill:hover {
     background: var(--tab-hot);
   }
 
@@ -329,13 +330,6 @@ a {
     transform: scaleX(1);
   }
 
-  .portal-contact-pill:hover .portal-contact-arrow {
-    transform: translate(2px, -2px);
-  }
-}
-
-.portal-contact-pill:focus-visible .portal-contact-arrow {
-  transform: translate(2px, -2px);
 }
 
 .portal-hero {
@@ -522,24 +516,21 @@ a {
   gap: 28px;
 }
 
-.portal-featured-project {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, .35fr) minmax(0, 1fr);
-  gap: 16px;
-  border-top: 1px solid rgb(16 32 25 / 25%);
-  padding-top: 20px;
+.portal-story-bottom .text-link {
+  font-size: .9rem;
 }
 
-.portal-featured-project > p {
-  padding-top: 14px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+.portal-story-bottom .text-link:is(:hover, :focus-visible) {
+  color: var(--portal-green);
 }
 
-.portal-featured-project div > p {
+.portal-project-list .text-link {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.portal-project-list p {
   max-width: 56ch;
   margin-top: 8px;
   color: #43594d;
@@ -562,13 +553,22 @@ a {
   font-size: 10px;
 }
 
+.portal-project-list,
 .portal-learning-grid {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 4vw, 56px);
 }
 
+.portal-project-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portal-learning-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.portal-project-list > li,
 .portal-learning-group {
   border-top: 1px solid rgb(16 32 25 / 25%);
   padding-top: 16px;
@@ -608,36 +608,10 @@ a {
 }
 
 @media (max-width: 640px) {
+  .portal-project-list,
   .portal-learning-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .portal-featured-project {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-}
-
-.portal-section-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid currentColor;
-  font-size: .9rem;
-  transition: color 160ms ease;
-}
-
-.portal-section-link svg {
-  transition: transform 200ms ease;
-}
-
-.portal-section-link:is(:hover, :focus-visible) {
-  color: #095d42;
-}
-
-.portal-section-link:is(:hover, :focus-visible) svg {
-  transform: translate(2px, -2px);
 }
 
 .portal-footer {
@@ -782,12 +756,8 @@ a {
     gap: 4px;
   }
 
-  .portal-contact-name {
+  .portal-contact-pill {
     padding: 0 11px;
-  }
-
-  .portal-contact-cap {
-    width: 30px;
   }
 
   .portal-hero-copy {

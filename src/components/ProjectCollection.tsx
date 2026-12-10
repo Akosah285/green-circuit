@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ProjectArrival } from "@/components/ProjectArrival";
 import { projectHref, type ProjectItem } from "@/data/portfolio";
@@ -84,9 +84,8 @@ export function ProjectCollection({
                 {(item.link || legacy) && (
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-emerald-300">
                     {item.link && (
-                      <a href={item.link} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center gap-2 hover:underline">
+                      <a href={item.link} target="_blank" rel="noreferrer" className="text-link">
                         View source
-                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         <span className="sr-only">(opens in a new tab)</span>
                       </a>
                     )}

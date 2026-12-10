@@ -28,15 +28,40 @@ test("writing links to published Substack posts while keeping draft topics", asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("Spaced Trainer is featured on the homepage and links to its build and source", async ({ page }) => {
+test("Building presents the engineering portfolio and Spaced Trainer as peer catalogue entries", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const building = page.getByRole("region", { name: "Project catalogue." });
+  const catalogue = building.getByRole("list", { name: "Current projects" });
+  for (const [title, slug] of [
+    ["Interactive Engineering Portfolio", "engineering-portfolio"],
+    ["Spaced Trainer", "spaced-trainer"],
+  ]) {
+    const item = catalogue.getByRole("listitem").filter({
+      has: page.getByRole("heading", { name: title, level: 3, exact: true }),
+    });
+    const link = item.getByRole("link", { name: title, exact: true });
+    await expect(link).toHaveAttribute("href", `/builds#${slug}`);
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+  }
+  const browse = building.getByRole("link", { name: "Browse all builds" });
+  await expect(browse).toHaveAttribute("href", "/builds");
+  await expect(browse).toHaveCSS("text-decoration-line", "underline");
+  await catalogue.getByRole("link", { name: "Interactive Engineering Portfolio" }).press("Enter");
+  await expect(page).toHaveURL(/\/builds#engineering-portfolio$/);
+  const entry = page.locator("article#engineering-portfolio");
+  await expect(entry.getByRole("heading", { name: "Interactive Engineering Portfolio", level: 2 })).toBeVisible();
+  const source = entry.getByRole("link", { name: "View source (opens in a new tab)" });
+  await expect(source).toHaveAttribute("href", "https://github.com/Akosah285/engineering-portfolio");
+  await expect(source).toHaveCSS("text-decoration-line", "underline");
+  await expect(entry.locator(".project-arrival")).toBeVisible();
+});
+
+test("a Spaced Trainer link opens its build and the arrival marker follows browser history", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const project = page.getByRole("link", { name: "Spaced Trainer" });
   await expect(project).toHaveAttribute("href", "/builds#spaced-trainer");
-  await expect(page.getByRole("link", { name: "View the project on GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/Akosah285/engineering-portfolio",
-  );
   await project.click();
   await expect(page).toHaveURL(/\/builds#spaced-trainer$/);
   const entry = page.locator("article#spaced-trainer");
